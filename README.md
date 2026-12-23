@@ -17,7 +17,7 @@ This source is a complete application scaffold, but it is **not live until you c
 ### 1. Create Firebase project
 
 1. Create a project at https://console.firebase.google.com/
-2. Add a Web App and copy its config into `public/firebase-config.js`.
+2. Add a Web App and copy its config into `firebase-config.js`.
 3. Enable **Authentication → Sign-in method → Anonymous** (for public contribution submissions).
 4. Enable **Authentication → Sign-in method → Email/Password** (for treasurer).
 5. Create the Firestore database.
@@ -40,7 +40,7 @@ Edit `.firebaserc` and replace the project ID with your real Firebase project ID
 
 ### 3. Configure and deploy
 
-Paste your Firebase web config into `public/firebase-config.js`, then run:
+Paste your Firebase web config into `firebase-config.js`, then run:
 ```bash
 firebase use YOUR_FIREBASE_PROJECT_ID
 cd functions
