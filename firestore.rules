@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    match /contributions/{id} {
+      allow read: if isAdmin() || resource.data.status == "approved";
+      allow create: if request.auth != null
+        && request.resource.data.submitterUid == request.auth.uid
+        && request.resource.data.status == "pending"
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 90
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.amount <= 1000000
+        && request.resource.data.method in ["GCash", "Bank transfer", "Cash to treasurer"]
+        && request.resource.data.keys().hasOnly(["name","amount","method","reference","proofUrl","status","submitterUid","createdAt"]);
+      allow update, delete: if isAdmin();
+    }
+    match /settings/{id} {
+      allow read: if id == "public";
+      allow write: if false;
+    }
+    match /announcements/{id} {
+      allow read: if (resource.data.published == true) || isAdmin();
+      allow write: if false;
+    }
+  }
+}
