@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#142b52">
+  <meta name="description" content="WEMA Batch 2000 Reunion contribution portal.">
+  <title>WEMA Batch 2000 | Reunion</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="topline"><div class="container"><b>WEST MINDORO ACADEMY</b><span>ONE BATCH. ONE FAMILY. ONE SHARED STORY.</span></div></div>
+  <header class="header"><div class="container nav">
+    <a class="brand" href="#"><span class="crest">WMA</span><span>WEMA<small>BATCH 2000 REUNION</small></span></a>
+    <nav><a href="#fund">Contribution</a><a href="#contributors">Supporters</a><a href="#updates">Updates</a></nav>
+    <button class="button primary" id="openContribution">Contribute ↗</button>
+  </div></header>
+
+  <section class="hero"><div class="container hero-grid">
+    <div>
+      <span class="eyebrow"><i></i> WEST MINDORO ACADEMY · BATCH 2000</span>
+      <h1>Some stories<br>never <em>graduate.</em></h1>
+      <p>Years may pass, but the memories stay. Let’s come together again, reconnect with old friends, and make our reunion something worth remembering.</p>
+      <div class="actions"><a class="button light" href="#fund">View contributions ↓</a><button class="button outline" id="heroContribute">I want to contribute</button></div>
+      <small class="hero-note">A little help from each of us makes a big difference.</small>
+    </div>
+    <div class="hero-art"><div class="year-card"><div class="year-kicker">WEST MINDORO ACADEMY</div><div class="year">2000</div><div class="year-label">BATCH REUNION</div><div class="year-foot">THE CLASS THAT STAYS CONNECTED</div><b class="spark">✳</b></div><div class="float-tag tag-a">✦ Old friends, new memories</div><div class="float-tag tag-b">Est. Batch 2000</div></div>
+  </div></section>
+
+  <main class="container">
+    <section class="stats">
+      <article class="stat"><span>Total collected</span><strong id="totalCollected">₱0.00</strong><small>Approved contributions</small></article>
+      <article class="stat"><span>Contributors</span><strong id="contributorCount">0</strong><small>Classmates who chipped in</small></article>
+      <article class="stat"><span>Target fund</span><strong id="fundTarget">₱50,000.00</strong><small>Set by the treasurer</small></article>
+      <article class="stat"><span>Fund progress</span><strong id="fundPercent">0%</strong><small>Every contribution counts</small></article>
+    </section>
+
+    <section class="section" id="fund">
+      <div class="section-heading"><div><span class="kicker">EVERY CONTRIBUTION COUNTS</span><h2>Look how far we’ve come.</h2><p>A shared effort from classmates, wherever life has taken us.</p></div></div>
+      <div class="progress-card"><div class="progress-top"><div><strong id="progressAmount">₱0.00</strong><span id="progressGoal"> / ₱50,000.00</span><small>Contribution fund progress</small></div><b id="progressBadge">0% of goal</b></div><div class="track"><div id="progressFill"></div></div><div class="progress-bottom"><span id="raisedLabel">₱0 raised</span><span id="remainingLabel">₱50,000 to go</span></div></div>
+    </section>
+
+    <section class="section columns">
+      <article class="panel" id="contributors"><div class="panel-heading"><h3>Classmates who’ve contributed</h3><span class="tag">APPROVED</span></div><div id="contributorsList" class="people"><p class="muted">Loading approved contributions…</p></div><p class="hint">Only payments verified by the treasurer appear here.</p></article>
+      <article class="panel" id="updates"><div class="panel-heading"><h3>Reunion bulletin</h3><span class="tag gold">UPDATES</span></div><div id="announcements"><p class="muted">Loading announcements…</p></div></article>
+    </section>
+
+    <section class="callout"><div><h2>Let’s make it a reunion to remember.</h2><p>Your support brings the whole batch a little closer.</p></div><button class="button white" id="bottomContribute">Add my contribution ↗</button></section>
+    <p class="site-footnote" id="connectionStatus">Connecting to the contribution system…</p>
+  </main>
+  <footer><div class="container footer"><div><b>WEMA BATCH 2000</b><span>West Mindoro Academy · Reunion contribution hub</span></div><span>Built for classmates, powered by shared memories.</span><a href="/admin.html">Treasurer access</a></div></footer>
+
+  <div class="modal-backdrop" id="contributionModal" aria-hidden="true"><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head"><div><span class="kicker">BATCH 2000 REUNION</span><h2 id="modalTitle">Submit a contribution</h2></div><button class="icon-button" id="closeContribution" aria-label="Close">×</button></div>
+    <p class="muted">Send your contribution through the payment details provided by your treasurer, then submit the details below for verification.</p>
+    <div class="payment-info" id="paymentInfo">Payment instructions will be posted here by the treasurer.</div>
+    <form id="contributionForm">
+      <label>Full name<input name="name" maxlength="90" required placeholder="Your full name"></label>
+      <label>Amount (PHP)<input name="amount" type="number" min="1" max="1000000" step="0.01" required placeholder="e.g. 1000"></label>
+      <label>Payment method<select name="method" required><option value="">Choose method</option><option>GCash</option><option>Bank transfer</option><option>Cash to treasurer</option></select></label>
+      <label>Payment reference number<input name="reference" maxlength="100" placeholder="Reference number (if available)"></label>
+      <label>Proof of payment <input name="proof" type="file" accept="image/jpeg,image/png,image/webp"></label>
+      <small class="form-help">Your submission stays pending until the treasurer verifies it. Image proof is optional for cash entries. Maximum image size: 5 MB.</small>
+      <button class="button primary full" type="submit" id="submitContribution">Submit for verification</button>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </form>
+  </section></div>
+  <script type="module" src="/app.js"></script>
+</body></html>
